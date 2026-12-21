@@ -1,0 +1,60 @@
+# Folder Image Inserter
+
+An Obsidian plugin that inserts an `![[...]]` embed for every image in a folder, sorted by filename, at your cursor.
+
+```
+![[photo1.png]]
+![[photo2.png]]
+![[photo10.png]]
+```
+
+## Usage
+
+With a note open in editing mode, either:
+
+- **Command palette** → *Folder Image Inserter: Insert all images from a folder* → pick the folder, or
+- **File explorer** → right-click a folder → *Insert images into current note*.
+
+Details:
+
+- Natural sort order (`img2` before `img10`), case-insensitive.
+- Supported: png, jpg, jpeg, gif, bmp, svg, webp, avif, tif, tiff.
+- Only the chosen folder, not its subfolders.
+- Links follow your vault's link settings (shortest unique name by default).
+
+## Installation
+
+### With BRAT (easiest for a GitHub-hosted plugin)
+
+1. Install **BRAT** from Community plugins.
+2. BRAT → *Add Beta plugin* → paste this repo's URL.
+3. Enable **Folder Image Inserter** in Settings → Community plugins.
+
+### Manually
+
+1. Download `main.js` and `manifest.json` from the latest [release](../../releases).
+2. Put them in `<your vault>/.obsidian/plugins/folder-image-inserter/`.
+3. Reload Obsidian and enable the plugin.
+
+## Development
+
+```bash
+npm install
+npm run dev     # rebuilds main.js on every save
+npm run build   # type-check + production build
+```
+
+For live testing, clone the repo into `<test vault>/.obsidian/plugins/folder-image-inserter/`.
+
+## Releasing
+
+```bash
+npm version patch   # or minor / major — updates manifest.json and versions.json, commits and tags
+git push --follow-tags
+```
+
+The GitHub Action builds the plugin and publishes a release with `main.js` and `manifest.json` attached.
+
+## License
+
+MIT
