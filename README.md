@@ -1,6 +1,6 @@
 # Folder Image Inserter
 
-An Obsidian plugin that inserts an `![[...]]` embed for every image in a folder, sorted by filename, at your cursor.
+A small (vibecoded) Obsidian plugin that inserts an `![[...]]` embed for every image in a folder, sorted by filename, at your cursor. Put it together quickly without much thought as it's for my own niche personal use-case.
 
 ```
 ![[photo1.png]]
