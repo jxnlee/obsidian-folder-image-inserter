@@ -22,6 +22,10 @@ Details:
 - Only the chosen folder, not its subfolders.
 - Links use the full vault path (e.g. `![[Attachments/trip/photo1.png]]`), so images with the same name in different folders never conflict.
 
+## Settings
+
+- **Default folder**: limits the command palette's folder picker to this folder and its subfolders (e.g. `Attachments`). Leave it empty to pick from every folder in the vault. If the folder doesn't exist, the picker falls back to the whole vault. The right-click menu works on any folder regardless.
+
 ## Installation
 
 ### With BRAT (easiest for a GitHub-hosted plugin)
@@ -32,7 +36,7 @@ Details:
 
 ### Manually
 
-1. Download `main.js` and `manifest.json` from the latest [release](../../releases).
+1. Download `main.js` and `manifest.json` from the **Assets** of the latest [release](../../releases) (not the "Source code" zip, which only has the TypeScript source).
 2. Put them in `<your vault>/.obsidian/plugins/folder-image-inserter/`.
 3. Reload Obsidian and enable the plugin.
 
