@@ -1,6 +1,6 @@
 {
   "name": "obsidian-folder-image-inserter",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Obsidian plugin: insert ![[...]] embeds for every image in a folder, sorted by name.",
   "main": "main.js",
   "scripts": {
@@ -8,7 +8,11 @@
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
     "version": "node version-bump.mjs && git add manifest.json versions.json"
   },
-  "keywords": ["obsidian", "obsidian-plugin", "images"],
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "images"
+  ],
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^22.0.0",
