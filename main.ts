@@ -2,7 +2,6 @@ import {
   App,
   Editor,
   FuzzySuggestModal,
-  MarkdownFileInfo,
   MarkdownView,
   Notice,
   Plugin,
@@ -20,9 +19,9 @@ export default class FolderImageInserter extends Plugin {
     this.addCommand({
       id: "insert-folder-images",
       name: "Insert all images from a folder",
-      editorCallback: (editor: Editor, ctx: MarkdownView | MarkdownFileInfo) => {
+      editorCallback: (editor: Editor) => {
         new FolderPickerModal(this.app, (folder) => {
-          this.insertImages(editor, ctx.file, folder);
+          this.insertImages(editor, folder);
         }).open();
       },
     });
@@ -41,14 +40,14 @@ export default class FolderImageInserter extends Plugin {
                 new Notice("Open a note in editing mode first.");
                 return;
               }
-              this.insertImages(view.editor, view.file, file);
+              this.insertImages(view.editor, file);
             })
         );
       })
     );
   }
 
-  insertImages(editor: Editor, note: TFile | null, folder: TFolder) {
+  insertImages(editor: Editor, folder: TFolder) {
     const images = folder.children
       .filter(
         (f): f is TFile =>
@@ -64,9 +63,9 @@ export default class FolderImageInserter extends Plugin {
       return;
     }
 
-    const sourcePath = note?.path ?? "";
+    // Full vault-relative path so same-named images in different folders never collide
     const text = images
-      .map((img) => `![[${this.app.metadataCache.fileToLinktext(img, sourcePath, false)}]]`)
+      .map((img) => `![[${img.path}]]`)
       .join("\n");
 
     editor.replaceSelection(text + "\n");

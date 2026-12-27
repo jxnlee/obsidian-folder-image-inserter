@@ -20,7 +20,7 @@ Details:
 - Natural sort order (`img2` before `img10`), case-insensitive.
 - Supported: png, jpg, jpeg, gif, bmp, svg, webp, avif, tif, tiff.
 - Only the chosen folder, not its subfolders.
-- Links follow your vault's link settings (shortest unique name by default).
+- Links use the full vault path (e.g. `![[Attachments/trip/photo1.png]]`), so images with the same name in different folders never conflict.
 
 ## Installation
 
