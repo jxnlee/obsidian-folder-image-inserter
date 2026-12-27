@@ -1,6 +1,6 @@
 {
   "name": "obsidian-folder-image-inserter",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Obsidian plugin: insert ![[...]] embeds for every image in a folder, sorted by name.",
   "main": "main.js",
   "scripts": {
